@@ -1,0 +1,9 @@
+{
+  "appId": "cl.agendamarea.app",
+  "appName": "Agenda Marea",
+  "webDir": "www",
+  "android": { "backgroundColor": "#070b17" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_agenda", "iconColor": "#4fd6ee" }
+  }
+}

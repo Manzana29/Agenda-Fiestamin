@@ -1,0 +1,98 @@
+AGENDA MAREA PARA ANDROID: CÓMO TENERLA EN TU TELÉFONO
+=====================================================
+
+GitHub compila la app gratis en la nube. Tú solo subes esta carpeta
+y después descargas el archivo para instalar en tu teléfono.
+Hazlo desde un computador (unos 15 minutos la primera vez).
+
+
+PASO 1. CREAR EL REPOSITORIO EN GITHUB
+--------------------------------------
+1. Entra a https://github.com y crea una cuenta gratis (o inicia sesión).
+2. Arriba a la derecha toca "+" > "New repository".
+3. Nombre: agenda-marea. Elige "Private". Toca "Create repository".
+4. En la página que aparece, toca el enlace "uploading an existing file".
+5. Abre esta carpeta (agenda-android), selecciona TODO lo que hay dentro
+   y arrástralo a la página. Espera a que suba y toca "Commit changes".
+
+
+PASO 2. ACTIVAR LA COMPILACIÓN
+------------------------------
+1. Entra a la pestaña "Actions" de tu repositorio.
+   - Si ves "Compilar app Android" corriendo (círculo amarillo), salta al paso 3.
+   - Si no aparece nada, es porque la carpeta oculta ".github" no se subió
+     (pasa mucho en Mac). Haz esto:
+       a) Ve a la pestaña "Code" > "Add file" > "Create new file".
+       b) En el nombre escribe exactamente:  .github/workflows/compilar.yml
+       c) Abre el archivo flujo-compilar.yml de esta carpeta, copia todo
+          y pégalo en el recuadro grande.
+       d) Toca "Commit changes". Vuelve a "Actions": ya debería estar corriendo.
+2. Espera unos 5 a 8 minutos hasta que aparezca un check verde.
+   Si sale una X roja, abre la ejecución, copia el error y pásamelo.
+
+
+PASO 3. INSTALARLA EN EL TELÉFONO
+---------------------------------
+1. En el teléfono, abre en el navegador:
+      https://github.com/TU-USUARIO/agenda-marea/releases
+   (inicia sesión en GitHub si te lo pide, porque el repositorio es privado).
+2. Toca "AgendaMarea.apk" para descargarlo.
+3. Abre el archivo descargado. Android te pedirá permitir instalar
+   apps desde el navegador: acepta.
+4. Si aparece "Play Protect" diciendo que es una app desconocida,
+   toca "Más detalles" > "Instalar de todas formas". Es normal:
+   la app es tuya y no está en la Play Store.
+5. Abre Agenda Marea y acepta el permiso de notificaciones.
+
+
+PASO 4. DEJAR LOS AVISOS BIEN CONFIGURADOS
+------------------------------------------
+- En la app toca el engranaje > Avisos:
+  elige cuánto antes avisarte, el resumen de las 8:00 y si quieres
+  avisos del horario fijo. Toca "Probar un aviso" para ver que funciona.
+- Si aparece "Permitir alarmas exactas", tócalo y activa la opción.
+  Así los avisos llegan al minuto exacto.
+- Muy importante en Samsung, Xiaomi, Huawei, Motorola y otros:
+  Ajustes del teléfono > Apps > Agenda Marea > Batería > "Sin restricciones".
+  Si no, el teléfono puede bloquear los avisos cuando la app está cerrada.
+
+Qué te avisa:
+- Eventos y tareas con hora (las tareas hechas no avisan).
+- Un resumen a las 8:00 con lo que tienes ese día.
+- El horario fijo, solo si lo activas.
+- Los avisos se programan para los próximos 14 días y se renuevan
+  cada vez que abres la app o cambias algo. Ábrela al menos una vez
+  cada dos semanas.
+
+
+PASAR TUS DATOS A LA APP
+------------------------
+La app tiene sus datos aparte. Para traer lo que ya tienes:
+1. En la versión web (o la de Claude): engranaje > Exportar respaldo.
+2. Pasa ese archivo al teléfono (por ejemplo, por Drive o enviándotelo).
+3. En la app: engranaje > Importar respaldo > elige el archivo.
+En la app, "Exportar respaldo" abre el menú de compartir del teléfono,
+para guardarlo en Drive, enviarlo por WhatsApp, etc.
+
+
+ACTUALIZAR LA APP MÁS ADELANTE
+------------------------------
+1. Reemplaza en GitHub los archivos que cambien (normalmente www/index.html):
+   abre el archivo en GitHub > ícono del lápiz, o "Add file" > "Upload files".
+2. GitHub vuelve a compilar solo. En "Releases" aparece una versión nueva.
+3. Descarga e instala el nuevo AgendaMarea.apk encima del anterior:
+   tus datos se mantienen.
+   No borres ni cambies el archivo firma/debug.keystore. Si cambia,
+   Android no deja actualizar y tendrías que desinstalar (y perder los datos).
+
+
+QUÉ HAY EN ESTA CARPETA
+-----------------------
+www/                         la app (la misma de la versión web, con avisos de Android)
+package.json                 lista de piezas que usa la app (Capacitor)
+capacitor.config.json        nombre e identificador de la app
+scripts/personalizar-android.sh  pone ícono, colores y permisos
+recursos/                    ícono, ícono de avisos y logo de inicio
+firma/debug.keystore         firma de la app (no la cambies)
+.github/workflows/compilar.yml   instrucciones para que GitHub la compile
+flujo-compilar.yml           copia visible del archivo anterior (para el paso 2)
